@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Projetos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+/* --------------------------
+   Variáveis CSS
+--------------------------- */
+:root {
+    --cor-principal: #2563eb;
+    --cor-texto: #1f2937;
+    --cor-fundo: #f3f4f6;
+    --cor-branca: #ffffff;
+    --cor-borda: #e5e7eb;
+    --sombra-suave: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --raio-borda: 8px;
+}
+
+/* --------------------------
+   Reset CSS
+--------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* --------------------------
+   Cabeçalho com Flexbox
+--------------------------- */
+header {
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+    padding: 1.5rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--cor-branca);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------
+   Seções Gerais
+--------------------------- */
+section {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: var(--cor-principal);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* --------------------------
+   Seção Sobre Mim
+--------------------------- */
+#sobre .apresentacao-conteudo {
+    text-align: center;
+}
+
+#sobre img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 1rem auto;
+    border: 4px solid var(--cor-principal);
+}
+
+#sobre p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+/* --------------------------
+   Cards de Projetos
+--------------------------- */
+.projetos-grade {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.card-projeto {
+    background-color: var(--cor-branca);
+    padding: 1.5rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-suave);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.8rem;
+
+    width: 100%;
+    max-width: 320px;
+}
+
+.card-projeto h3 {
+    color: var(--cor-principal);
+}
+
+.card-projeto a {
+    color: var(--cor-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card-projeto a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------
+   Formulário de Contato
+--------------------------- */
+form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+button {
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* --------------------------
+   Rodapé
+--------------------------- */
+footer {
+    background-color: var(--cor-texto);
+    color: var(--cor-branca);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+/* --------------------------
+   Media Queries - Mobile First
+--------------------------- */
+@media (min-width: 768px) {
+    #sobre .apresentacao-conteudo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        text-align: left;
+    }
+
+    #sobre img {
+        margin: 0;
+    }
+
+    .projetos-grade {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+    }
+}
+
+@media (min-width: 1024px) {
+    .projetos-grade {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #sobre p {
+        font-size: 1.1rem;
+    }
+}
+// ==============================================
+// 1. FORMULÁRIO: Validação e Alerta de Envio
+// ==============================================
+
+// Seleciona o formulário
+const formulario = document.querySelector('#form-contato');
+
+// Adiciona evento de envio
+formulario.addEventListener('submit', function(event) {
+    // Impede o recarregamento da página
+    event.preventDefault();
+
+    // Captura os campos
+    const nome = document.querySelector('#nome').value.trim();
+    const email = document.querySelector('#email').value.trim();
+    const mensagem = document.querySelector('#mensagem').value.trim();
+
+    // Validação simples: verifica se todos os campos estão preenchidos
+    if (nome === '' || email === '' || mensagem === '') {
+        alert('Por favor, preencha todos os campos antes de enviar!');
+        return;
+    }
+
+    // Se estiver tudo preenchido
+    alert(`Olá ${nome}, sua mensagem foi enviada com sucesso! Entraremos em contato pelo e-mail: ${email}`);
+    
+    // Limpa os campos após envio
+    formulario.reset();
+});
+
+
+// ==============================================
+// 2. PROJETOS: Renderização Dinâmica
+// ==============================================
+
+// Array de objetos com os dados dos projetos
+const projetos = [
+    {
+        titulo: "Sistema de Cadastro",
+        descricao: "Projeto desenvolvido para gerenciar o cadastro de usuários, com validação de dados, armazenamento local e interface simples e funcional.",
+        link: "https://github.com/seu-usuario/sistema-cadastro"
+    },
+    {
+        titulo: "Página de Clima",
+        descricao: "Aplicação que consome uma API de previsão do tempo, mostrando condições climáticas atuais e previsão para os próximos dias de qualquer cidade.",
+        link: "https://github.com/seu-usuario/pagina-clima"
+    },
+    {
+        titulo: "Agenda de Contatos",
+        descricao: "Aplicativo para salvar, editar e excluir contatos, com organização por categorias e busca rápida.",
+        link: "https://github.com/seu-usuario/agenda-contatos"
+    }
+];
+
+// Seleciona o container onde os projetos serão inseridos
+const containerProjetos = document.querySelector('.projetos-grade');
+
+// Percorre o array de projetos
+projetos.forEach(projeto => {
+    // Cria o HTML do card usando Template String
+    const cardHTML = `
+        <article class="card-projeto">
+            <h3>${projeto.titulo}</h3>
+            <p>${projeto.descricao}</p>
+            <a href="${projeto.link}" target="_blank">Ver no GitHub</a>
+        </article>
+    `;
+
+    // Adiciona o card ao container
+    containerProjetos.innerHTML += cardHTML;
+});
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>João da Silva</h1>
+        <nav>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção de Apresentação -->
+    <section id="sobre">
+        <h2>Sobre Mim</h2>
+        <div class="apresentacao-conteudo">
+            <img src="imagem-perfil.jpg" alt="Foto de perfil">
+            <p>Sou desenvolvedor web com foco em criar soluções funcionais, responsivas e intuitivas. (br)
+Tenho conhecimento em HTML, CSS e JavaScript, e estou sempre aprendendo novas tecnologias para melhorar meus projetos. (br)
+Gosto de transformar ideias em código e de colaborar em projetos que gerem impacto positivo.</p>
+        </div>
+    </section>
+
+    <!-- Galeria de Projetos - AGORA VAZIO, SERÁ PREENCHIDO PELO JS -->
+    <section id="projetos">
+        <h2>Meus Projetos</h2>
+        <div class="projetos-grade">
+            <!-- Projetos serão inseridos aqui dinamicamente -->
+        </div>
+    </section>
+
+    <!-- Seção de Contato -->
+    <section id="contato">
+        <h2>Contato</h2>
+        <form id="form-contato" action="#" method="POST">
+            <div>
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div>
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+            </div>
+
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>2026 - Desenvolvido por João da Silva</p>
+    </footer>
+
+    <!-- Arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+1) (javascript/ Arrow,com retorno implicido)
+
+const multiplicar = (a, b) => a * b;
+
+2) (javascript/desconstrução de objeto)
+onst usuario = { nome: 'Ana', idade: 25, cidade: 'Teresina' };
+const { nome, cidade } = usuario;
+
+3) (Template Literal)
+const produto = 'Teclado';
+const preco = 150;
+const mensagem = `O produto ${produto} custa R$ ${preco}`;
+
+4) (Função com valor padrão de parâmetro(filter)
+const saudacao = (nome = "Visitante") => `Olá, ${nome}!`;
+
+5) (Filtra apenas numeros pares)
+const numeros = [1, 2, 3, 4, 5, 6, 7, 8];
+const numerosPares = numeros.filter(num => num % 2 === 0);
+
+6) (Dobra valores do arrys(map)
+const valores = [10, 20, 30];
+const valoresDobrados = valores.map(valor => valor * 2);
+
+7) (Soma todos os itens(reduce)
+const precos = [10.5, 20.0, 15.5];
+const total = precos.reduce((soma, preco) => soma + preco, 0);
+
+8) (Encontra o primeiro usuario adim(find)
+const usuarios = [
+  {id: 1, role: 'user'},
+  {id: 2, role: 'admin'},
+  {id: 3, role: 'user'}
+];
+const usuarioAdmin = usuarios.find(u => u.role === 'admin');
+
+9) (Verificar se todos foram aprovados (every)
+const notas = [8, 9, 7.5, 10];
+const todosAprovados = notas.every(nota => nota >= 7);
+
+10) (Alterar texto de elemento pelo ID)
+document.getElementById('titulo-principal').textContent = "Sistema Inicializado";
+
+11) (Evento de clique para adicionar classe)
+document.getElementById('btn-ativar').addEventListener('click', () => {
+  document.getElementById('painel').classList.add('ativo');
+});
+
+12) (Interceptar envio de formulário)
+document.getElementById('form-login').addEventListener('submit', (e) => {
+  e.preventDefault(); // Evita recarregamento da página
+  // Lógica de login aqui
+});
+
+13) (Criar elementos <li> dinamicamente)
+const techs = ['HTML', 'CSS', 'JavaScript'];
+const lista = document.getElementById('lista-tecnologias');
+
+techs.forEach(tech => {
+  const li = document.createElement('li');
+  li.textContent = tech;
+  lista.appendChild(li);
+});
+
+14(Evento delegado na tabela)
+document.getElementById('tabela-dados').addEventListener('click', (e) => {
+  if (e.target.classList.contains('btn-excluir')) {
+    console.log('Botão de exclusão clicado');
+  }
+});
+
+15 (Promise com atraso de 2 segundos)
+const carregarDados = () => {
+  return new Promise((resolver) => {
+    setTimeout(() => {
+      resolver("Dados carregados");
+    }, 2000);
+  });
+};
+
+16) (Consumir Promise com .then()
+carregarDados().then(mensagem => console.log(mensagem));
+
+17) (Função assíncrona com Fetch API)
+const buscarPost = async () => {
+  const resposta = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+  const dados = await resposta.json();
+  console.log(dados.title);
+};
+
+buscarPost();
+
+18) (Tratamento de erros com try/catch)
+const buscarPostComErro = async () => {
+  try {
+    const resposta = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    if (!resposta.ok) throw new Error('Requisição falhou');
+    const dados = await resposta.json();
+    console.log(dados.title);
+  } catch (erro) {
+    console.error('Erro:', erro.message);
+  }
+};
+
+buscarPostComErro();
+
+19) (Requisição POST com Fetch API)
+const criarPost = async () => {
+  const dados = {
+    title: "Meu Novo Projeto",
+    body: "Conteúdo do post criado via Fetch API",
+    userId: 1
+  };
+
+  try {
+    const resposta = await fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(dados)
+    });
+
+    const resultado = await resposta.json();
+    console.log('Post criado:', resultado);
+  } catch (erro) {
+    console.error('Erro ao criar post:', erro);
+  }
+};
+
+criarPost();
+
+

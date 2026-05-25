@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <style>
+        /* Estilo opcional para melhorar a aparência */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 0.5rem;
+            box-sizing: border-box;
+        }
+        input[type="range"] {
+            width: 80%;
+        }
+        input[type="color"] {
+            width: 100px;
+            height: 50px;
+            padding: 0;
+            border: none;
+        }
+        button {
+            padding: 0.75rem 1.5rem;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer; /* Altera o cursor como solicitado */
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="#" method="POST">
+        <!-- Campo Nome -->
+        <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input 
+                type="text" 
+                id="nome" 
+                name="nome" 
+                placeholder="Waldemir do Monte Nogueira Junior" 
+                required
+            >
+        </div>
+
+        <!-- Campo E-mail -->
+        <div class="form-group">
+            <label for="email"></label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="jn427786@gmail.com" 
+                required
+            >
+        </div>
+
+        <!-- Data de Nascimento -->
+        <div class="form-group">
+            <label for="02/10/1973:</label>
+            <input 
+                type="date" 
+                id="nascimento" 
+                name="nascimento" 
+                required
+            >
+        </div>
+
+        <!-- Nível de Experiência -->
+        <div class="form-group">
+            <label for="experiencia">Nível de Experiência em Lógica (0 a 10): <span id="valorExperiencia">5</span></label>
+            <input 
+                type="range" 
+                id="experiencia" 
+                name="experiencia" 
+                min="0" 
+                max="10" 
+                value="5"
+                oninput="document.getElementById('valorExperiencia').textContent = this.value"
+            >
+        </div>
+
+        <!-- Cor da Equipe -->
+        <div class="form-group">
+            <label for="corEquipe">Cor da Equipe (Uniforme):</label>
+            <input 
+                type="color" 
+                id="corEquipe" 
+                name="corEquipe" 
+                value="#2563eb"
+            >
+        </div>
+
+        <!-- Botão Enviar -->
+        <button type="submit">Enviar Dados</button>
+    </form>
+
+</body>
+</html>
